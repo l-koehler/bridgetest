@@ -16,6 +16,8 @@ Debug mode causes weird performance issues, don't use it.
 You need nightly Rust to build this and some dependencies (`rustup default nightly`).  
 You should follow the instructions below to install and configure the proxy.  
 
+Also: Read the Usage Notes, some configuration changes on the Luanti client are expected.  
+
 ## Installation Instructions
 
 This program needs the minecraft textures (of the correct version).  
@@ -29,7 +31,7 @@ I won't bundle these due to copyright reasons, but you can get them:
   * Visit mcasset.cloud [(you will need these files)](https://mcasset.cloud/26.2/assets/minecraft/textures)  
   * Click "Download Folder"  
   * You'll need to unpack that zip file, it contains your textures.  
-* or from a unusually complete texture pack:  
+* or from an unusually complete texture pack:  
   You likely won't find a texture pack that has all the needed files,  
   but if you do you could use that instead.  
   You might need to change `texture_pack_res` in the config file if you do this.  
@@ -71,6 +73,11 @@ than logging into Minecraft servers on your behalf.
 
 If you don't use a microsoft account, the server you connect to has to be in offline mode.  
 
+## Usage Notes
+
+* Luanti lacks a dedicated sprint button, the AUX1 key is used. Check your keybinds for that.  
+* Set `pitch_move = true` in your minetest.conf file. This is required for sprint-swimming.  
+
 ## Troubleshooting Steps
 
 * Ensure you are running the latest commit for bridgetest.  
@@ -79,7 +86,7 @@ If you don't use a microsoft account, the server you connect to has to be in off
 
 ## Things that are still missing from a usable version
 
-* Swimming and Boats  
+* Mounts (Horses, Boats etc)  
 * Fully smooth movement  
 * Luanti only supports worlds up to ±31000 nodes in size, far less than Minecraft.  
   This currently fails silently, better would be to re-center the world around the client.  

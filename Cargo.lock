@@ -222,12 +222,12 @@ dependencies = [
 [[package]]
 name = "azalea"
 version = "0.16.0+mc26.2"
-source = "git+https://github.com/l-koehler/azalea?branch=fix-itemstackslotdisplay#d73839a5f3cb4ae47dcc3d915d15244daf161eb9"
+source = "git+https://github.com/l-koehler/azalea?branch=bridgetest#c5e645e47b00f31fd1ead5e08bcee3ee750526ff"
 dependencies = [
  "azalea-auth",
  "azalea-block",
  "azalea-brigadier",
- "azalea-buf 0.16.0+mc26.2 (git+https://github.com/l-koehler/azalea?branch=fix-itemstackslotdisplay)",
+ "azalea-buf 0.16.0+mc26.2 (git+https://github.com/l-koehler/azalea?branch=bridgetest)",
  "azalea-chat",
  "azalea-client",
  "azalea-core",
@@ -235,7 +235,7 @@ dependencies = [
  "azalea-inventory",
  "azalea-physics",
  "azalea-protocol",
- "azalea-registry 0.16.0+mc26.2 (git+https://github.com/l-koehler/azalea?branch=fix-itemstackslotdisplay)",
+ "azalea-registry 0.16.0+mc26.2 (git+https://github.com/l-koehler/azalea?branch=bridgetest)",
  "azalea-world",
  "bevy_app",
  "bevy_ecs",
@@ -260,9 +260,9 @@ dependencies = [
 [[package]]
 name = "azalea-auth"
 version = "0.16.0+mc26.2"
-source = "git+https://github.com/l-koehler/azalea?branch=fix-itemstackslotdisplay#d73839a5f3cb4ae47dcc3d915d15244daf161eb9"
+source = "git+https://github.com/l-koehler/azalea?branch=bridgetest#c5e645e47b00f31fd1ead5e08bcee3ee750526ff"
 dependencies = [
- "azalea-buf 0.16.0+mc26.2 (git+https://github.com/l-koehler/azalea?branch=fix-itemstackslotdisplay)",
+ "azalea-buf 0.16.0+mc26.2 (git+https://github.com/l-koehler/azalea?branch=bridgetest)",
  "azalea-crypto",
  "base64",
  "chrono",
@@ -280,17 +280,17 @@ dependencies = [
 [[package]]
 name = "azalea-block"
 version = "0.16.0+mc26.2"
-source = "git+https://github.com/l-koehler/azalea?branch=fix-itemstackslotdisplay#d73839a5f3cb4ae47dcc3d915d15244daf161eb9"
+source = "git+https://github.com/l-koehler/azalea?branch=bridgetest#c5e645e47b00f31fd1ead5e08bcee3ee750526ff"
 dependencies = [
  "azalea-block-macros",
- "azalea-buf 0.16.0+mc26.2 (git+https://github.com/l-koehler/azalea?branch=fix-itemstackslotdisplay)",
- "azalea-registry 0.16.0+mc26.2 (git+https://github.com/l-koehler/azalea?branch=fix-itemstackslotdisplay)",
+ "azalea-buf 0.16.0+mc26.2 (git+https://github.com/l-koehler/azalea?branch=bridgetest)",
+ "azalea-registry 0.16.0+mc26.2 (git+https://github.com/l-koehler/azalea?branch=bridgetest)",
 ]
 
 [[package]]
 name = "azalea-block-macros"
 version = "0.16.0+mc26.2"
-source = "git+https://github.com/l-koehler/azalea?branch=fix-itemstackslotdisplay#d73839a5f3cb4ae47dcc3d915d15244daf161eb9"
+source = "git+https://github.com/l-koehler/azalea?branch=bridgetest#c5e645e47b00f31fd1ead5e08bcee3ee750526ff"
 dependencies = [
  "proc-macro2",
  "quote",
@@ -300,9 +300,9 @@ dependencies = [
 [[package]]
 name = "azalea-brigadier"
 version = "0.16.0+mc26.2"
-source = "git+https://github.com/l-koehler/azalea?branch=fix-itemstackslotdisplay#d73839a5f3cb4ae47dcc3d915d15244daf161eb9"
+source = "git+https://github.com/l-koehler/azalea?branch=bridgetest#c5e645e47b00f31fd1ead5e08bcee3ee750526ff"
 dependencies = [
- "azalea-buf 0.16.0+mc26.2 (git+https://github.com/l-koehler/azalea?branch=fix-itemstackslotdisplay)",
+ "azalea-buf 0.16.0+mc26.2 (git+https://github.com/l-koehler/azalea?branch=bridgetest)",
  "azalea-chat",
  "parking_lot",
 ]
@@ -310,9 +310,9 @@ dependencies = [
 [[package]]
 name = "azalea-buf"
 version = "0.16.0+mc26.2"
-source = "git+https://github.com/l-koehler/azalea?branch=fix-itemstackslotdisplay#d73839a5f3cb4ae47dcc3d915d15244daf161eb9"
+source = "git+https://github.com/l-koehler/azalea?branch=bridgetest#c5e645e47b00f31fd1ead5e08bcee3ee750526ff"
 dependencies = [
- "azalea-buf-macros 0.16.0+mc26.2 (git+https://github.com/l-koehler/azalea?branch=fix-itemstackslotdisplay)",
+ "azalea-buf-macros 0.16.0+mc26.2 (git+https://github.com/l-koehler/azalea?branch=bridgetest)",
  "byteorder",
  "indexmap",
  "serde_json",
@@ -339,7 +339,7 @@ dependencies = [
 [[package]]
 name = "azalea-buf-macros"
 version = "0.16.0+mc26.2"
-source = "git+https://github.com/l-koehler/azalea?branch=fix-itemstackslotdisplay#d73839a5f3cb4ae47dcc3d915d15244daf161eb9"
+source = "git+https://github.com/l-koehler/azalea?branch=bridgetest#c5e645e47b00f31fd1ead5e08bcee3ee750526ff"
 dependencies = [
  "proc-macro2",
  "quote",
@@ -359,11 +359,11 @@ dependencies = [
 [[package]]
 name = "azalea-chat"
 version = "0.16.0+mc26.2"
-source = "git+https://github.com/l-koehler/azalea?branch=fix-itemstackslotdisplay#d73839a5f3cb4ae47dcc3d915d15244daf161eb9"
+source = "git+https://github.com/l-koehler/azalea?branch=bridgetest#c5e645e47b00f31fd1ead5e08bcee3ee750526ff"
 dependencies = [
- "azalea-buf 0.16.0+mc26.2 (git+https://github.com/l-koehler/azalea?branch=fix-itemstackslotdisplay)",
+ "azalea-buf 0.16.0+mc26.2 (git+https://github.com/l-koehler/azalea?branch=bridgetest)",
  "azalea-language",
- "azalea-registry 0.16.0+mc26.2 (git+https://github.com/l-koehler/azalea?branch=fix-itemstackslotdisplay)",
+ "azalea-registry 0.16.0+mc26.2 (git+https://github.com/l-koehler/azalea?branch=bridgetest)",
  "serde",
  "serde_json",
  "simdnbt",
@@ -373,12 +373,12 @@ dependencies = [
 [[package]]
 name = "azalea-client"
 version = "0.16.0+mc26.2"
-source = "git+https://github.com/l-koehler/azalea?branch=fix-itemstackslotdisplay#d73839a5f3cb4ae47dcc3d915d15244daf161eb9"
+source = "git+https://github.com/l-koehler/azalea?branch=bridgetest#c5e645e47b00f31fd1ead5e08bcee3ee750526ff"
 dependencies = [
  "async-compat",
  "azalea-auth",
  "azalea-block",
- "azalea-buf 0.16.0+mc26.2 (git+https://github.com/l-koehler/azalea?branch=fix-itemstackslotdisplay)",
+ "azalea-buf 0.16.0+mc26.2 (git+https://github.com/l-koehler/azalea?branch=bridgetest)",
  "azalea-chat",
  "azalea-core",
  "azalea-crypto",
@@ -386,7 +386,7 @@ dependencies = [
  "azalea-inventory",
  "azalea-physics",
  "azalea-protocol",
- "azalea-registry 0.16.0+mc26.2 (git+https://github.com/l-koehler/azalea?branch=fix-itemstackslotdisplay)",
+ "azalea-registry 0.16.0+mc26.2 (git+https://github.com/l-koehler/azalea?branch=bridgetest)",
  "azalea-world",
  "bevy_app",
  "bevy_ecs",
@@ -411,11 +411,11 @@ dependencies = [
 [[package]]
 name = "azalea-core"
 version = "0.16.0+mc26.2"
-source = "git+https://github.com/l-koehler/azalea?branch=fix-itemstackslotdisplay#d73839a5f3cb4ae47dcc3d915d15244daf161eb9"
+source = "git+https://github.com/l-koehler/azalea?branch=bridgetest#c5e645e47b00f31fd1ead5e08bcee3ee750526ff"
 dependencies = [
- "azalea-buf 0.16.0+mc26.2 (git+https://github.com/l-koehler/azalea?branch=fix-itemstackslotdisplay)",
+ "azalea-buf 0.16.0+mc26.2 (git+https://github.com/l-koehler/azalea?branch=bridgetest)",
  "azalea-chat",
- "azalea-registry 0.16.0+mc26.2 (git+https://github.com/l-koehler/azalea?branch=fix-itemstackslotdisplay)",
+ "azalea-registry 0.16.0+mc26.2 (git+https://github.com/l-koehler/azalea?branch=bridgetest)",
  "bevy_ecs",
  "crc32c",
  "derive_more",
@@ -432,10 +432,10 @@ dependencies = [
 [[package]]
 name = "azalea-crypto"
 version = "0.16.0+mc26.2"
-source = "git+https://github.com/l-koehler/azalea?branch=fix-itemstackslotdisplay#d73839a5f3cb4ae47dcc3d915d15244daf161eb9"
+source = "git+https://github.com/l-koehler/azalea?branch=bridgetest#c5e645e47b00f31fd1ead5e08bcee3ee750526ff"
 dependencies = [
  "aes",
- "azalea-buf 0.16.0+mc26.2 (git+https://github.com/l-koehler/azalea?branch=fix-itemstackslotdisplay)",
+ "azalea-buf 0.16.0+mc26.2 (git+https://github.com/l-koehler/azalea?branch=bridgetest)",
  "cfb8",
  "md-5 0.11.0",
  "num-bigint 0.5.1",
@@ -451,14 +451,14 @@ dependencies = [
 [[package]]
 name = "azalea-entity"
 version = "0.16.0+mc26.2"
-source = "git+https://github.com/l-koehler/azalea?branch=fix-itemstackslotdisplay#d73839a5f3cb4ae47dcc3d915d15244daf161eb9"
+source = "git+https://github.com/l-koehler/azalea?branch=bridgetest#c5e645e47b00f31fd1ead5e08bcee3ee750526ff"
 dependencies = [
  "azalea-block",
- "azalea-buf 0.16.0+mc26.2 (git+https://github.com/l-koehler/azalea?branch=fix-itemstackslotdisplay)",
+ "azalea-buf 0.16.0+mc26.2 (git+https://github.com/l-koehler/azalea?branch=bridgetest)",
  "azalea-chat",
  "azalea-core",
  "azalea-inventory",
- "azalea-registry 0.16.0+mc26.2 (git+https://github.com/l-koehler/azalea?branch=fix-itemstackslotdisplay)",
+ "azalea-registry 0.16.0+mc26.2 (git+https://github.com/l-koehler/azalea?branch=bridgetest)",
  "azalea-world",
  "bevy_app",
  "bevy_ecs",
@@ -474,14 +474,14 @@ dependencies = [
 [[package]]
 name = "azalea-inventory"
 version = "0.16.0+mc26.2"
-source = "git+https://github.com/l-koehler/azalea?branch=fix-itemstackslotdisplay#d73839a5f3cb4ae47dcc3d915d15244daf161eb9"
+source = "git+https://github.com/l-koehler/azalea?branch=bridgetest#c5e645e47b00f31fd1ead5e08bcee3ee750526ff"
 dependencies = [
  "azalea-auth",
- "azalea-buf 0.16.0+mc26.2 (git+https://github.com/l-koehler/azalea?branch=fix-itemstackslotdisplay)",
+ "azalea-buf 0.16.0+mc26.2 (git+https://github.com/l-koehler/azalea?branch=bridgetest)",
  "azalea-chat",
  "azalea-core",
  "azalea-inventory-macros",
- "azalea-registry 0.16.0+mc26.2 (git+https://github.com/l-koehler/azalea?branch=fix-itemstackslotdisplay)",
+ "azalea-registry 0.16.0+mc26.2 (git+https://github.com/l-koehler/azalea?branch=bridgetest)",
  "indexmap",
  "serde",
  "simdnbt",
@@ -492,7 +492,7 @@ dependencies = [
 [[package]]
 name = "azalea-inventory-macros"
 version = "0.16.0+mc26.2"
-source = "git+https://github.com/l-koehler/azalea?branch=fix-itemstackslotdisplay#d73839a5f3cb4ae47dcc3d915d15244daf161eb9"
+source = "git+https://github.com/l-koehler/azalea?branch=bridgetest#c5e645e47b00f31fd1ead5e08bcee3ee750526ff"
 dependencies = [
  "proc-macro2",
  "quote",
@@ -502,7 +502,7 @@ dependencies = [
 [[package]]
 name = "azalea-language"
 version = "0.16.0+mc26.2"
-source = "git+https://github.com/l-koehler/azalea?branch=fix-itemstackslotdisplay#d73839a5f3cb4ae47dcc3d915d15244daf161eb9"
+source = "git+https://github.com/l-koehler/azalea?branch=bridgetest#c5e645e47b00f31fd1ead5e08bcee3ee750526ff"
 dependencies = [
  "compact_str",
  "serde_json",
@@ -511,13 +511,13 @@ dependencies = [
 [[package]]
 name = "azalea-physics"
 version = "0.16.0+mc26.2"
-source = "git+https://github.com/l-koehler/azalea?branch=fix-itemstackslotdisplay#d73839a5f3cb4ae47dcc3d915d15244daf161eb9"
+source = "git+https://github.com/l-koehler/azalea?branch=bridgetest#c5e645e47b00f31fd1ead5e08bcee3ee750526ff"
 dependencies = [
  "azalea-block",
  "azalea-core",
  "azalea-entity",
  "azalea-inventory",
- "azalea-registry 0.16.0+mc26.2 (git+https://github.com/l-koehler/azalea?branch=fix-itemstackslotdisplay)",
+ "azalea-registry 0.16.0+mc26.2 (git+https://github.com/l-koehler/azalea?branch=bridgetest)",
  "azalea-world",
  "bevy_app",
  "bevy_ecs",
@@ -528,19 +528,19 @@ dependencies = [
 [[package]]
 name = "azalea-protocol"
 version = "0.16.0+mc26.2"
-source = "git+https://github.com/l-koehler/azalea?branch=fix-itemstackslotdisplay#d73839a5f3cb4ae47dcc3d915d15244daf161eb9"
+source = "git+https://github.com/l-koehler/azalea?branch=bridgetest#c5e645e47b00f31fd1ead5e08bcee3ee750526ff"
 dependencies = [
  "azalea-auth",
  "azalea-block",
  "azalea-brigadier",
- "azalea-buf 0.16.0+mc26.2 (git+https://github.com/l-koehler/azalea?branch=fix-itemstackslotdisplay)",
+ "azalea-buf 0.16.0+mc26.2 (git+https://github.com/l-koehler/azalea?branch=bridgetest)",
  "azalea-chat",
  "azalea-core",
  "azalea-crypto",
  "azalea-entity",
  "azalea-inventory",
  "azalea-protocol-macros",
- "azalea-registry 0.16.0+mc26.2 (git+https://github.com/l-koehler/azalea?branch=fix-itemstackslotdisplay)",
+ "azalea-registry 0.16.0+mc26.2 (git+https://github.com/l-koehler/azalea?branch=bridgetest)",
  "azalea-world",
  "bevy_ecs",
  "flate2",
@@ -563,7 +563,7 @@ dependencies = [
 [[package]]
 name = "azalea-protocol-macros"
 version = "0.16.0+mc26.2"
-source = "git+https://github.com/l-koehler/azalea?branch=fix-itemstackslotdisplay#d73839a5f3cb4ae47dcc3d915d15244daf161eb9"
+source = "git+https://github.com/l-koehler/azalea?branch=bridgetest#c5e645e47b00f31fd1ead5e08bcee3ee750526ff"
 dependencies = [
  "proc-macro2",
  "quote",
@@ -573,10 +573,10 @@ dependencies = [
 [[package]]
 name = "azalea-registry"
 version = "0.16.0+mc26.2"
-source = "git+https://github.com/l-koehler/azalea?branch=fix-itemstackslotdisplay#d73839a5f3cb4ae47dcc3d915d15244daf161eb9"
+source = "git+https://github.com/l-koehler/azalea?branch=bridgetest#c5e645e47b00f31fd1ead5e08bcee3ee750526ff"
 dependencies = [
- "azalea-buf 0.16.0+mc26.2 (git+https://github.com/l-koehler/azalea?branch=fix-itemstackslotdisplay)",
- "azalea-registry-macros 0.16.0+mc26.2 (git+https://github.com/l-koehler/azalea?branch=fix-itemstackslotdisplay)",
+ "azalea-buf 0.16.0+mc26.2 (git+https://github.com/l-koehler/azalea?branch=bridgetest)",
+ "azalea-registry-macros 0.16.0+mc26.2 (git+https://github.com/l-koehler/azalea?branch=bridgetest)",
  "serde",
  "simdnbt",
 ]
@@ -595,7 +595,7 @@ dependencies = [
 [[package]]
 name = "azalea-registry-macros"
 version = "0.16.0+mc26.2"
-source = "git+https://github.com/l-koehler/azalea?branch=fix-itemstackslotdisplay#d73839a5f3cb4ae47dcc3d915d15244daf161eb9"
+source = "git+https://github.com/l-koehler/azalea?branch=bridgetest#c5e645e47b00f31fd1ead5e08bcee3ee750526ff"
 dependencies = [
  "quote",
  "syn 2.0.119",
@@ -613,12 +613,12 @@ dependencies = [
 [[package]]
 name = "azalea-world"
 version = "0.16.0+mc26.2"
-source = "git+https://github.com/l-koehler/azalea?branch=fix-itemstackslotdisplay#d73839a5f3cb4ae47dcc3d915d15244daf161eb9"
+source = "git+https://github.com/l-koehler/azalea?branch=bridgetest#c5e645e47b00f31fd1ead5e08bcee3ee750526ff"
 dependencies = [
  "azalea-block",
- "azalea-buf 0.16.0+mc26.2 (git+https://github.com/l-koehler/azalea?branch=fix-itemstackslotdisplay)",
+ "azalea-buf 0.16.0+mc26.2 (git+https://github.com/l-koehler/azalea?branch=bridgetest)",
  "azalea-core",
- "azalea-registry 0.16.0+mc26.2 (git+https://github.com/l-koehler/azalea?branch=fix-itemstackslotdisplay)",
+ "azalea-registry 0.16.0+mc26.2 (git+https://github.com/l-koehler/azalea?branch=bridgetest)",
  "bevy_ecs",
  "derive_more",
  "nohash-hasher",

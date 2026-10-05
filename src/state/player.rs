@@ -24,6 +24,8 @@ pub struct PlayerState {
     // stuff for input edges
     pub is_sneaking: bool,
     pub mt_max_speed: f32,
+    // (height, eye height) of the collision box last sent to the client
+    pub mt_dimensions: (f32, f32),
     pub has_moved_since_sync: bool,
     pub keys_pressed: u32,
     // used to tolerate slight position differences, resulting in far smoother movement
@@ -47,6 +49,7 @@ impl Default for PlayerState {
             current_dimension: Dimensions::Overworld,
             is_sneaking: false,
             mt_max_speed: 4.317,
+            mt_dimensions: crate::s2c::entities::STANDING_DIMENSIONS,
             has_moved_since_sync: true,
             keys_pressed: 0,
             mt_clientside_pos: (0.0, 0.0, 0.0),

@@ -7,15 +7,14 @@ default-run = "bridgetest"
 # See more keys and their definitions at https://doc.rust-lang.org/cargo/reference/manifest.html
 
 [dependencies]
-# azalea is pretty unstable, update manually from time to time
-azalea = { git = "https://github.com/l-koehler/azalea", branch = "fix-itemstackslotdisplay" }
-azalea-language = { git = "https://github.com/l-koehler/azalea", branch = "fix-itemstackslotdisplay" }
-# needed directly for #[derive(Component)]
+azalea = { git = "https://github.com/l-koehler/azalea", branch = "bridgetest" }
+azalea-language = { git = "https://github.com/l-koehler/azalea", branch = "bridgetest" }
+# needed directly for #[derive(Component)], must match azalea
 bevy_ecs = { version = "0.19.0", default-features = false, features = ["multi_threaded"] }
 
 luanti-protocol = { git = "https://github.com/l-koehler/luanti-rs", branch = "update-52" }
 luanti-core     = { git = "https://github.com/l-koehler/luanti-rs", branch = "update-52" }
-# Has to match with whatever luanti-* uses
+# must match luanti-*
 glam = "0.32"
 
 chrono = "^0.4.45"

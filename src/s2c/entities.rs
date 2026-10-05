@@ -38,12 +38,20 @@ pub enum EAddType {
     Player(String),
 }
 
+// ID 0 would make the client pick one itself. Reserved in state::EntityState.
+pub const PLAYER_CLIENT_ID: u16 = 1;
+const PLAYER_MESH: &str = "villager.b3d"; // TODO we have no model
+const PLAYER_TEXTURE: &str = "villager.png";
+// (collision box height, eye height) of the player when standing, also used for all entities
+pub const STANDING_DIMENSIONS: (f32, f32) = (1.8, 1.625);
+
 // shared by the initial spawn (add_entity) and later updates (new metadata)
 fn build_object_properties(
     visual: String,
     mesh: String,
     textures: Vec<String>,
     size: [f32; 3],
+    (height, eye_height): (f32, f32),
 ) -> ObjectProperties {
     ObjectProperties {
         version: 4,
@@ -62,7 +70,7 @@ fn build_object_properties(
             },
             max_edge: v3f {
                 x: 0.3,
-                y: 1.8,
+                y: height,
                 z: 0.3,
             },
         },
@@ -74,7 +82,7 @@ fn build_object_properties(
             },
             max_edge: v3f {
                 x: 0.3,
-                y: 1.8,
+                y: height,
                 z: 0.3,
             },
         },
@@ -105,7 +113,7 @@ fn build_object_properties(
         wield_item: String::from(""),
         glow: 0,
         breath_max: 0,
-        eye_height: 1.625,
+        eye_height,
         zoom_fov: 0.0,
         use_texture_alpha: false,
         damage_texture_modifier: Some(String::from("^[colorize:#FF2244:128")),
@@ -127,7 +135,23 @@ pub fn appearance_update_message(
     server_to_client::ActiveObjectMessage {
         id: client_id,
         data: ActiveObjectCommand::SetProperties(luanti_protocol::types::AOCSetProperties {
-            newprops: build_object_properties(visual, mesh, textures, size),
+            newprops: build_object_properties(visual, mesh, textures, size, STANDING_DIMENSIONS),
+        }),
+    }
+}
+
+// the collision box and camera of the local player follow the MC pose
+pub fn player_dimensions_message(dimensions: (f32, f32)) -> server_to_client::ActiveObjectMessage {
+    server_to_client::ActiveObjectMessage {
+        id: PLAYER_CLIENT_ID,
+        data: ActiveObjectCommand::SetProperties(luanti_protocol::types::AOCSetProperties {
+            newprops: build_object_properties(
+                String::from("mesh"),
+                String::from(PLAYER_MESH),
+                vec![String::from(PLAYER_TEXTURE)],
+                [1.0, 1.0, 1.0],
+                dimensions,
+            ),
         }),
     }
 }
@@ -212,11 +236,11 @@ pub async fn add_entity(
             is_player = true;
             name = p_name;
             visual = String::from("mesh");
-            c_id = 0;
+            c_id = PLAYER_CLIENT_ID;
             position = v3f::ZERO; // player will be moved somewhere else later
             rotation = v3f::ZERO;
-            mesh = String::from("villager.b3d"); // TODO we have no model
-            textures = vec![String::from("villager.png")];
+            mesh = String::from(PLAYER_MESH);
+            textures = vec![String::from(PLAYER_TEXTURE)];
             size = [1.0, 1.0, 1.0];
         }
     };
@@ -234,7 +258,13 @@ pub async fn add_entity(
             hp: 100, // entity deaths handled by server
             messages: vec![
                 ActiveObjectCommand::SetProperties(luanti_protocol::types::AOCSetProperties {
-                    newprops: build_object_properties(visual, mesh, textures, size),
+                    newprops: build_object_properties(
+                        visual,
+                        mesh,
+                        textures,
+                        size,
+                        STANDING_DIMENSIONS,
+                    ),
                 }),
                 ActiveObjectCommand::SetTextureMod(luanti_protocol::types::AOCSetTextureMod {
                     modifier: String::from(""),

@@ -10,7 +10,7 @@ pub struct EntityState {
     // allocatable (free) ID ranges on the client
     // adjacent free ranges are joined on entity removal, range is inclusive on both sides
     // adding a entity will pick the lowest ID of the smallest range to prevent fragmentation
-    // starts with 0 non-allocatable because the player doesn't properly get a server-side ID
+    // starts with 0 and 1 non-allocatable, 0 is invalid and 1 is used by the player (it has no server-side ID)
     pub c_alloc_id_ranges: Vec<(u16, u16)>,
     // entities that will be updated in the next tick
     // used to prevent flooding the client with thousands of packets
@@ -28,7 +28,7 @@ impl Default for EntityState {
     fn default() -> Self {
         EntityState {
             entity_id_map: BiMap::new(),
-            c_alloc_id_ranges: vec![(2, u16::MAX)], // 0 reserved for player, 1 causes issues
+            c_alloc_id_ranges: vec![(2, u16::MAX)], // 0 is invalid, 1 is the player (PLAYER_CLIENT_ID)
             entities_update_scheduled: Vec::new(),
             appearance_update_scheduled: Vec::new(),
             entity_appearance: HashMap::new(),

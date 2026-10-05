@@ -5,7 +5,9 @@ use crate::utils;
 use azalea::Client;
 use azalea::core::entity_id::MinecraftEntityId;
 use azalea::ecs::prelude::With;
-use azalea::entity::{EntityKindComponent, LookDirection, Physics, Position, metadata};
+use azalea::entity::{
+    EntityKindComponent, LookDirection, Physics, Position, dimensions::EntityDimensions, metadata,
+};
 use glam::Vec3 as v3f;
 use log::*;
 use luanti_protocol::LuantiConnection;
@@ -248,17 +250,22 @@ pub async fn tick(
         proxy_state.player.mc_last_air_supply = approx_bubble_count;
     };
 
-    // check for sprinting/sneaking, change client movement speed if needed
+    // check for sprinting/sneaking/swimming, change client movement speed if needed
     let sprinting = *mc_client.component::<metadata::Sprinting>().unwrap();
+    let swimming = mc_client.component::<metadata::Swimming>().unwrap().0;
+    let in_water = mc_client.component::<Physics>().unwrap().is_in_water();
     if sprinting.0 && proxy_state.player.is_sneaking {
         proxy_state.player.is_sneaking = false
     }
     // TODO: soul sand, cobwebs etc may also change player speed
-    let current_speed: f32 = match (sprinting.0, proxy_state.player.is_sneaking) {
-        (false, false) => 4.317,
-        (false, true) => 1.295,
-        (true, false) => 5.612,
-        (true, true) => {
+    let current_speed: f32 = match (swimming, in_water, sprinting.0, proxy_state.player.is_sneaking)
+    {
+        (true, _, _, _) => 3.91,
+        (false, true, _, _) => 1.96,
+        (false, false, false, false) => 4.317,
+        (false, false, false, true) => 1.295,
+        (false, false, true, false) => 5.612,
+        (false, false, true, true) => {
             proxy_state.player.is_sneaking = false;
             5.612
         }
@@ -267,6 +274,21 @@ pub async fn tick(
         proxy_state.player.mt_max_speed = current_speed;
         luanti_conn
             .send(s2c::defs::get_movementspec(current_speed))
+            .unwrap();
+    }
+
+    // the collision box and camera height depend on the pose (crouching, swimming, ...)
+    let mc_dimensions = mc_client.component::<EntityDimensions>().unwrap();
+    let dimensions = (mc_dimensions.height, mc_dimensions.eye_height);
+    if dimensions != proxy_state.player.mt_dimensions {
+        debug!("Player dimensions changed to {:?}", dimensions);
+        proxy_state.player.mt_dimensions = dimensions;
+        luanti_conn
+            .send(ToClientCommand::ActiveObjectMessages(Box::new(
+                luanti_protocol::commands::server_to_client::ActiveObjectMessagesCommand {
+                    objects: vec![s2c::entities::player_dimensions_message(dimensions)],
+                },
+            )))
             .unwrap();
     }
 }
